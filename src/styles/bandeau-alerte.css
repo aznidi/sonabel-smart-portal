@@ -1,0 +1,13 @@
+.bandeau-alerte {
+  margin-top: 10px;
+  border: 1px solid rgb(4, 96, 4);
+  background-color: rgb(186, 208, 208);
+  border-radius: 7px;
+  width: 250px;
+  padding: 10px;
+  box-shadow: 5px 5px 5px;
+}
+.bandeau-alerte > h2 {
+  color: blue;
+  font-size: 20px;
+}

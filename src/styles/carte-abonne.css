@@ -1,0 +1,14 @@
+.carte-abonne {
+  border: 1px solid rgb(8, 8, 147);
+  background-color: azure;
+  border-radius: 7px;
+  width: 250px;
+  padding: 10px;
+  box-shadow: 5px 5px 5px;
+}
+
+
+.carte-abonne>h2 {
+  color: blue;
+
+}
