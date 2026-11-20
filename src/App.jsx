@@ -1,10 +1,10 @@
-import ListeAbonnes from "./components/ListeAbonnes";
-import { abonnes } from "./data/abonnes";
+import ClientForm from "./components/ClientForm";
 
 function App() {
   return (
     <div>
-      <ListeAbonnes abonnes={abonnes} />
+      <ClientForm />
+      {/* <ListeAbonnes abonnes={abonnes} /> */}
     </div>
   );
 }
