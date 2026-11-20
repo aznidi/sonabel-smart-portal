@@ -14,10 +14,29 @@ function ClientForm() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
+  };
+
+  const validateInputs = () => {
+    let newErrors = {};
+
+    if (!formData.id.trim()) newErrors.id = "Id est obligatoire";
+    if (!formData.nom.trim()) newErrors.nom = "nom est obligatoire";
+    if (!formData.age.trim()) newErrors.age = "age est obligatoire";
+    if (!formData.sexe.trim()) newErrors.sexe = "sexe est obligatoire";
+
+    return newErrors;
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const validationErrors = validateInputs();
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
 
     setClients([...clients, formData]);
     setFormData({
@@ -26,6 +45,7 @@ function ClientForm() {
       age: "",
       sexe: "",
     });
+    setErrors({});
   };
 
   return (
@@ -39,6 +59,7 @@ function ClientForm() {
           placeholder="id"
           onChange={handleChange}
         />
+        {errors.id && <span className="error">{errors.id}</span>}
         <input
           type="text"
           value={formData.nom}
@@ -47,6 +68,7 @@ function ClientForm() {
           placeholder="nom"
           onChange={handleChange}
         />
+        {errors.nom && <span className="error">{errors.nom}</span>}
         <input
           type="number"
           value={formData.age}
@@ -55,6 +77,7 @@ function ClientForm() {
           placeholder="age"
           onChange={handleChange}
         />
+        {errors.age && <span className="error">{errors.age}</span>}
         <input
           type="text"
           value={formData.sexe}
@@ -63,6 +86,7 @@ function ClientForm() {
           placeholder="sexe"
           onChange={handleChange}
         />
+        {errors.sexe && <span className="error">{errors.sexe}</span>}
         <button type="submit"> Ajouter</button>
       </form>
       <table>

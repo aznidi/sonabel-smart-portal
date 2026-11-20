@@ -45,6 +45,15 @@ div {
   background-color: #0056b3;
 }
 
+.error {
+  flex: 1 1 100%;
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: -5px;
+  margin-bottom: 5px;
+  padding-left: 2px;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
